@@ -5,6 +5,9 @@ icon: fontawesome/solid/house-damage
 
 # :fontawesome-solid-house-damage: Welcome to the TTT Wiki!
 
+!!! warning "Server hosts: action needed for the latest update"
+    Rules are now saved automatically, the map pool moved to `ttt_mapvote_pool`, and `+ttt_` launch arguments will undo your changes. Owners can now edit rules in-game from **Mod Menu → Rules**. See **[Latest Update](latest-update.md)** for the upgrade checklist.
+
 ## Main Pages
 
 <div class="grid cards" markdown>
@@ -15,20 +18,20 @@ icon: fontawesome/solid/house-damage
 
     How to make a great TTT map using a wide variety of tools. 
     
--   __[:material-server:{ .lg .middle } Server Hosting](server-hosting/index.md)__
-
-    --- 
-
-    Learn to configure a server for your community.
-
--   __[:material-book-open-page-variant:{ .lg .middle } Reference](reference/index.md)__
+-   __[:material-server:{ .lg .middle } Hosting](hosting/index.md)__
 
     ---
 
-    All game settings, commands and moderation tools.
+    Set up and run a dedicated server: rules, maps, and moderation.
+
+-   __[:material-console-line:{ .lg .middle } Player Commands](player-commands.md)__
+
+    ---
+
+    Chat and console commands any player can use.
 </div>
 
-*All data is current as of July 9th, 2026*.
+*Server and settings data is current as of December 8th, 2026. Mapping tool pages are current as of July 2026 (Will update soon!)*.
 
 ## External Links
 

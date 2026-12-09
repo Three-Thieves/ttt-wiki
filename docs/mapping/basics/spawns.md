@@ -39,10 +39,10 @@ TTT maps need player spawn points, and that is technically all that is needed fo
 
 ## :fontawesome-solid-gun: Weapon Spawns { #weapon-spawns }
 
-TTT offers both **random** and **specific** weapon/ammo/grenade spawns. Random weapon behavior varies depending on [Loot settings](../../reference/server-settings.md#loot), so which you'll want will depend on your needs.
+TTT offers both **random** and **specific** weapon/ammo/grenade spawns. Random weapon behavior varies depending on [Weapon Spawns settings](../../hosting/rules.md#weapon-spawns), so which you'll want will depend on your needs.
 
 === "Random Weapons"
-    The most flexible option. Random weapon spawns are the only type of spawn that are adjusted depending on TTT's "Loot" options that are available to both server and lobby hosts. These options can adjust weapon spawning by type (Primary or secondary) and by current player count if the host chooses, so they make your map generally more compatible with different rules and preferences. However, if you're intentionally limiting weapon availability or variety for your map, they're not a good fit.
+    The most flexible option. Random weapon spawns are the only type of spawn that are adjusted depending on TTT's "Weapon Spawns" options that are available to both server and lobby hosts. These options can adjust weapon spawning by type (Primary or secondary) and by current player count if the host chooses, so they make your map generally more compatible with different rules and preferences. However, if you're intentionally limiting weapon availability or variety for your map, they're not a good fit.
 
 === "Specific Weapons"
     If you place a specific weapon or pickup spawner, it will not be touched by any host settings and will spawn in whatever you selected every round. This is a good option if your map has specific needs, or if you want a certain weapon in a certain location- for example, a sniper spawn at a high vantage point, or a shotgun in an enclosed space.

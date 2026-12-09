@@ -5,6 +5,7 @@ use_directory_urls: true
 
 nav:
   - Home: index.md
+  - Latest Update: latest-update.md
   - Mapping:
       - mapping/index.md
       - Basics:
@@ -28,16 +29,15 @@ nav:
         - Explosives: mapping/tools/explosives.md
         - Object Tools: mapping/tools/object-tools.md
           
-  - Server Hosting:
-    - server-hosting/index.md
+  - Hosting:
+      - hosting/index.md
+      - Server Setup: hosting/server-setup.md
+      - Rules: hosting/rules.md
+      - Maps and Voting: hosting/maps-and-voting.md
+      - Moderation: hosting/moderation.md
 
-  - Reference:
-      - reference/index.md
-      - Player Commands: reference/player-commands.md
-      - Moderation: reference/moderation.md
-      - Host Settings and ConVars: reference/server-settings.md
-        
-  
+  - Player Commands: player-commands.md
+
 theme:
   name: material
   logo: assets/logo.png
@@ -114,6 +114,13 @@ extra_javascript:
 
 plugins:
   - search
+  - redirects:
+      redirect_maps:
+        server-hosting/index.md: hosting/server-setup.md
+        reference/index.md: hosting/index.md
+        reference/server-settings.md: hosting/rules.md
+        reference/moderation.md: hosting/moderation.md
+        reference/player-commands.md: player-commands.md
 
 markdown_extensions:
   - attr_list

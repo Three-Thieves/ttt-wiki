@@ -287,3 +287,18 @@
   color: var(--md-accent-fg-color);
   opacity: 1;
 }
+
+/* INLINE TEXT COLORS
+   Usage: **text**{ .tc-red }  or  *text*{ .tc-green }  or  `code`{ .tc-orange } */
+
+.md-typeset .tc-red    { color: #b3261e; }
+.md-typeset .tc-orange { color: #b45f06; }
+.md-typeset .tc-yellow { color: #8a6d00; }
+.md-typeset .tc-green  { color: #2e7d32; }
+.md-typeset .tc-blue   { color: #1a5fb4; }
+
+[data-md-color-scheme="slate"] .md-typeset .tc-red    { color: #ff6b6b; }
+[data-md-color-scheme="slate"] .md-typeset .tc-orange { color: #f8a844; }
+[data-md-color-scheme="slate"] .md-typeset .tc-yellow { color: #ffd500; }
+[data-md-color-scheme="slate"] .md-typeset .tc-green  { color: #6fcf73; }
+[data-md-color-scheme="slate"] .md-typeset .tc-blue   { color: #6cb4ff; }

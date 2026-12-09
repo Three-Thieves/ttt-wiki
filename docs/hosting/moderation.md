@@ -5,13 +5,15 @@ icon: material/shield-account
 
 # :material-shield-account: Moderation
 
-This page covers TTT role assignments and staff commands. Use it for live moderation and dedicated server setup; normal player commands are listed separately at [Player Commands](player-commands.md).
+This page covers TTT role assignments and staff commands. Use it for live moderation and dedicated server setup; normal player commands are listed separately at [Player Commands](../player-commands.md), and the Mod Menu's map tools are on [Maps and Voting](maps-and-voting.md#mod-menu-map-tools).
 
 ???+ tip "Moderation is easiest in-game"
     Most of the console commands and tools described on this page are available to staff roles in the pause menu's **Mod Menu**. 
     <div class="media-row">
         <img alt="modmenu" class="img-frame" loading="lazy" src="../img/modmenu.png" />
     </div>
+
+    The Mod Menu also has a **Rules** tab for changing server rules live. It's Owner-only by default; see [Rules Tab](rules.md#rules-tab).
 
     Lobby hosts have the `Owner` role by default. However, **dedicated server hosts will need to set themselves as owner via [the roles.json file](#rolesjson) or by [using a command in the server console](#role-commands)**. Once you have that, you can assign all other roles in-game.
 
@@ -23,9 +25,9 @@ This page covers TTT role assignments and staff commands. Use it for live modera
 | --- | --- | --- |
 | User | None | Normal player. |
 | Moderator | User | Reports, kick, gag/gimp, skip-rounds, chat moderation, mod chat, and moderation audit visibility. |
-| Admin | Moderator | Ban, slay, session rule editing, forced map votes, and direct map changes. |
-| Owner | Admin | Permission editing and session recovery. |
-| Founder | Owner | Current host/founder authority. Derived each session and not written to `roles.json`. |
+| Admin | Moderator | Ban, slay, forced map votes, and direct map changes. |
+| Owner | Admin | Rule editing ([Rules tab](rules.md#rules-tab)), permission editing, and session recovery. |
+| Founder | Owner | Current host/founder authority. Derived each session and not written to `roles.json`. If the lobby host leaves and the game hands off to a new host, Founder moves to the new host. |
 
 !!! note "Targeting"
     Staff actions check role authority before applying. Lower-ranked staff cannot act on higher-ranked staff, and the host console has top-level authority on a dedicated server.
@@ -98,7 +100,9 @@ Staff chat commands can be typed with either `!` or `/`. Partial player names ma
 | `!ungimp PLAYER` | Moderator | Removes an active gimp sanction. |
 | `!m MESSAGE` / `/m MESSAGE` | Moderator | Sends a message to moderator chat. |
 
-???+ tip "Mod Menu"
+???+ tip "Chat Mod page and Mod Menu"
+    Staff get a **Mod** page in chat (**Host** for the lobby host). Pick a player and slay, slay next round, gag / ungag, or kick them, or open the full Mod Menu. It only lists the actions you're allowed to use, and kick needs a second click to confirm.
+
     Clicking on a player in-game in the **Mod Menu** is another way to run these commands. 
     <div class="media-row">
         <img alt="bans" class="img-frame" loading="lazy" src="../img/bans.png" />
@@ -106,24 +110,6 @@ Staff chat commands can be typed with either `!` or `/`. Partial player names ma
 
 ???+ warning "Bulk targets"
     `!slay`, `!slaynr`, `!gag`, `!ungag`, `!gimp`, `!ungimp`, and `!kick` can use `*` to target everyone you can legally act on. `!ban` requires a player name.
-
-## Map Tools
-
-Admins and hosts can find these under **Mod Menu → Tools → Map Tools**.
-
-| Tool | Permission | What it does |
-| --- | --- | --- |
-| **Force Map Vote** | `voting.force_mapvote` | Starts the normal map-vote flow immediately while waiting for players, or schedules it for the end of the current round. It is not blocked by `ttt_rtv_enabled`. |
-| **Choose Next Map** | `maps.change` | Opens the map browser and schedules a specific map for **End of Round** or **End of Map**. This bypasses the normal vote. |
-
-**Choose Next Map** accepts the normal browser selections, maps already in the custom rotation, a package ident such as `org.map`, or an `https://sbox.game/org/map` link. Scheduling, replacing, cancelling, and completing a direct change are announced in chat.
-
-???+ note "Timing"
-    **End of Round** changes happen immediately if the game is waiting for players or otherwise has no active round to finish. During an active round, the change waits for that round to end.
-
-    **End of Map** keeps the normal round limit and replaces the map vote that would usually happen when the map ends.
-
-There is no console-command equivalent for scheduling these two direct-change timings. The host-console `changelevel MAPIDENT` command remains an immediate map change.
 
 ## Host Console Tools
 
@@ -134,3 +120,13 @@ These are host console commands for live server operation.
 | `hostsay MESSAGE` | Sends a server message to chat. |
 | `t.host.setafk PLAYER [true|false]` | Sets a connected player's AFK state. |
 | `ttt_forcemapvote` | Starts or schedules the map-vote flow without requiring a public RTV vote. |
+| `sv_cheats 1` / `sv_cheats 0` | Turns cheats on or off for the lobby. See below. |
+
+### Cheats
+
+Hosts can turn on cheats by typing `sv_cheats 1` in the console, and turn them off with `sv_cheats 0`.
+
+- Cheats are for the host only. Other players in the lobby can't use them.
+- Noclip (**N**) works straight away for the host while cheats are on. Turning cheats off takes you out of noclip.
+- A **Cheats Enabled** warning shows on the Create Lobby page, and **CHEATS ON** shows under the round timer for everyone, including players who join later.
+- Stats, achievements and unlocks don't count while cheats are on. This lasts for the rest of the map, even if cheats are turned off partway through.
