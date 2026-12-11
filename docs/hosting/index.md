@@ -28,7 +28,7 @@ Lobbies work out of the box: everything a lobby host can change is in the in-gam
 
     ---
 
-    Map pools, AlwaysInclude/NeverShow lists, map commands, and Mod Menu map tools.
+    Workshop maps, map pools, AlwaysInclude/NeverShow lists, map commands, and Mod Menu map tools.
 
 -   __[:material-shield-account:{ .lg .middle } Moderation](moderation.md)__
 
@@ -48,5 +48,7 @@ Lobbies work out of the box: everything a lobby host can change is in the in-gam
 | Rules not saving, or resetting on restart | [Where Rules Are Saved](server-setup.md#where-rules-are-saved) |
 | Round timers, roles, karma, items, and weapon spawn settings | [Rules](rules.md#host-settings) |
 | Which maps show up in votes | [Map Pools](maps-and-voting.md#map-pools) and [Map Lists](maps-and-voting.md#map-lists) |
+| A map won't load, or the server started on the wrong map | [Map Load Failures](maps-and-voting.md#map-load-failures) |
+| A map's Workshop ID | [Workshop Maps](maps-and-voting.md#workshop-maps) |
 | Ban files, ban commands, and unban commands | [Bans](moderation.md#bans) |
 | Player chat commands like RTV, votekick, and AFK | [Player Commands](../player-commands.md) |

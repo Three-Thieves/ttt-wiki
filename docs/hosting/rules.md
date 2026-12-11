@@ -193,7 +193,7 @@ The last three settings only matter when **Scaled Weapon Spawns** is on.
 | <span class="host-setting-title">Rock the Vote</span><code>ttt_rtv_enabled</code> | `True` | `True` / `False` | Live | Allows players to start Rock the Vote map-change votes. Votekick and admin-forced map votes are unaffected. |
 | <span class="host-setting-title">Vote Options</span><code>ttt_mapvote_option_count</code> | `10` | `1` to `12` | Next vote | Maximum number of maps shown in a map vote. |
 | <span class="host-setting-title">Map Pools</span><code>ttt_mapvote_pool</code> | `Official;Verified` | [Pools](maps-and-voting.md#map-pools) | Next vote | Map source pools used for generated map vote options. This is the only place the map pool is set. |
-| <span class="host-setting-title">Custom Maps</span><code>MapVote.AlwaysInclude</code> | empty | Package idents | Next vote | Specific map packages added to the eligible vote candidates. This is a lobby setting and `server_settings.json` field, not a ConVar. |
+| <span class="host-setting-title">Custom Maps</span><code>MapVote.AlwaysInclude</code> | empty | Workshop IDs or links | Next vote | Workshop maps added to the eligible vote candidates. This is a lobby setting and `server_settings.json` field, not a ConVar. |
 | <span class="host-setting-title">Player Count Filter</span><code>ttt_mapvote_filter_by_players</code> | `False` | `True` / `False` | Next vote | Prefers pool maps whose authored size range fits the current lobby size. Explicit custom maps remain eligible. |
 | <span class="host-setting-title">Show Map Tags</span><code>ttt_mapvote_show_tags</code> | `True` | `True` / `False` | Next vote | Shows approved map package tags on map vote cards. |
 
