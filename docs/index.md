@@ -24,6 +24,12 @@ icon: fontawesome/solid/house-damage
 
     Set up and run a dedicated server: rules, maps, and moderation.
 
+-   __[:material-puzzle:{ .lg .middle } Addons](addons/index.md)__
+
+    ---
+
+    Make weapons, items, roles, sides, and scripts with the `TTT.V1` API.
+
 -   __[:material-console-line:{ .lg .middle } Player Commands](player-commands.md)__
 
     ---

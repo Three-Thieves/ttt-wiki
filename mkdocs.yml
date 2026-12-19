@@ -36,6 +36,17 @@ nav:
       - Maps and Voting: hosting/maps-and-voting.md
       - Moderation: hosting/moderation.md
 
+  - Addons:
+      - addons/index.md
+      - Templates: addons/templates.md
+      - Weapons: addons/weapons.md
+      - Passive Items: addons/items.md
+      - Roles: addons/roles.md
+      - Sides: addons/sides.md
+      - Scripts: addons/scripts.md
+      - API Reference: addons/api.md
+      - Glossary: addons/glossary.md
+
   - Player Commands: player-commands.md
 
 theme:
