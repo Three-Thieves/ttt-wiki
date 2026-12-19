@@ -1,0 +1,9 @@
+{
+  "Name": "New Side",
+  "Color": "1,1,1,1",
+  "WinText": "",
+  "WinsByElimination": true,
+  "TeammatesSeeEachOther": false,
+  "__references": [],
+  "__version": 0
+}
