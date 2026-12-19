@@ -34,7 +34,7 @@ Lobbies work out of the box: everything a lobby host can change is in the in-gam
 
     ---
 
-    Staff roles, `roles.json`, bans, chat moderation, console tools, and cheats.
+    Staff Ranks, the Mod Menu, bans and other Sanctions, Reports, logs, and cheats.
 
 </div>
 
@@ -43,12 +43,14 @@ Lobbies work out of the box: everything a lobby host can change is in the in-gam
 | Looking for | Start with |
 | --- | --- |
 | Setting up a new dedicated server | [Server Setup](server-setup.md) |
-| Making yourself Owner on a dedicated server | [Role Commands](moderation.md#role-commands) |
+| Making yourself Owner on a dedicated server | [Making Yourself Owner](moderation.md#making-yourself-owner) |
 | Changing rules in-game | [Rules Tab](rules.md#rules-tab) |
 | Rules not saving, or resetting on restart | [Where Rules Are Saved](server-setup.md#where-rules-are-saved) |
 | Round timers, roles, karma, items, and weapon spawn settings | [Rules](rules.md#host-settings) |
 | Which maps show up in votes | [Map Pools](maps-and-voting.md#map-pools) and [Map Lists](maps-and-voting.md#map-lists) |
 | A map won't load, or the server started on the wrong map | [Map Load Failures](maps-and-voting.md#map-load-failures) |
 | A map's Workshop ID | [Workshop Maps](maps-and-voting.md#workshop-maps) |
-| Ban files, ban commands, and unban commands | [Bans](moderation.md#bans) |
+| Banning, unbanning, and ban files | [Bans](moderation.md#bans) |
+| Moderation commands (kick, warn, gag, chat mute, slay) | [Actions and Commands](moderation.md#actions-and-commands) |
+| Player reports, Round Logs, and the Audit Log | [Reports](moderation.md#reports), [Round Logs](moderation.md#round-logs), [Audit Log](moderation.md#audit-log) |
 | Player chat commands like RTV, votekick, and AFK | [Player Commands](../player-commands.md) |

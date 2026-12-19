@@ -5,7 +5,7 @@ icon: material/map-check
 
 # :material-map-check: Maps and Voting
 
-How maps load, how the map vote picks its options, how to add or block specific maps, and the commands and Mod Menu tools for changing maps. Map vote rules (option count, RTV, tags, player count filter) are listed in [Rules → Map Vote](rules.md#map-vote).
+How maps load, how the map vote picks its options, how to add or block specific maps, and the commands and Mod Menu options for changing maps. Map vote rules (option count, RTV, tags, player count filter) are listed in [Rules → Map Vote](rules.md#map-vote).
 
 ## Workshop Maps
 
@@ -126,7 +126,9 @@ If your server isn't on the map you expected, check the log for that line.
 | --- | --- |
 | <span class="host-setting-title">Rock The Vote</span><code>rtv</code> | Starts a Rock the Vote map-change vote if `ttt_rtv_enabled` is true. Players can also type `/rtv` or `!rtv` in chat. |
 | <span class="host-setting-title">Votekick</span><code>votekick PLAYER</code> | Queues a public votekick. Players can also type `/votekick` or `!votekick` in chat. |
-| <span class="host-setting-title">Force Map Vote</span><code>ttt_forcemapvote</code> | Admin/host command that starts or schedules the map-vote flow. It is not blocked by `ttt_rtv_enabled`. |
+| <span class="host-setting-title">Force Map Vote</span><code>map.vote [REASON]</code> | Admins and the host. Starts the map vote now if no round is in play, or when the current round ends. It is not blocked by `ttt_rtv_enabled`. Also `!map.vote` in chat. |
+| <span class="host-setting-title">Schedule Map Change</span><code>map.change MAP [TIMING] [REASON]</code> | Admins and the host. Switches to a map (Workshop ID or link). `TIMING` is `now`, `round` (end of this round, the default), or `map` (end of the map). Also `!map.change` in chat. |
+| <span class="host-setting-title">Cancel Map Change</span><code>map.cancel [REASON]</code> | Admins and the host. Cancels a scheduled map change, so the normal end-of-map vote happens. Also `!map.cancel` in chat. |
 | <span class="host-setting-title">Change Level</span><code>changelevel MAP</code> | Host only. Changes the map right away. Takes a Workshop ID or a map name. |
 | <span class="host-setting-title">Map</span><code>map MAP</code> | The engine's own command. Prefer `changelevel`, which tells players if a map can't load. |
 | <span class="host-setting-title">Workshop IDs</span><code>maps.ids</code> | Lists the official maps with their Workshop IDs, and any map that failed to load this session. |
@@ -149,12 +151,14 @@ The `t.server.mapvote.*` list commands write `server_settings.json`, apply to th
 
 ## Mod Menu Map Tools
 
-Admins and hosts can find these under **Mod Menu → Tools → Map Tools**.
+Admins and hosts can find these under **Mod Menu → Maps → Map Tools**. Owners also get the [Map Vote](rules.md#map-vote) rules on the same tab.
 
-| Tool | Permission | What it does |
+| Tool | Rank | What it does |
 | --- | --- | --- |
-| **Force Map Vote** | `voting.force_mapvote` | Starts the normal map-vote flow immediately while waiting for players, or schedules it for the end of the current round. It is not blocked by `ttt_rtv_enabled`. |
-| **Choose Next Map** | `maps.change` | Opens the map browser and schedules a specific map for **End of Round** or **End of Map**. This bypasses the normal vote. |
+| **Force Map Vote** | Admin | Starts the normal map-vote flow immediately while waiting for players, or schedules it for the end of the current round. It is not blocked by `ttt_rtv_enabled`. |
+| **Choose Next Map** | Admin | Opens the map browser and schedules a specific map for **End of Round** or **End of Map**. This bypasses the normal vote. |
+
+Both buttons are unavailable while a map vote or Rock the Vote is running. When a change is scheduled, the tab shows it with a **Cancel Scheduled Change** button. Forcing a map vote while a change is scheduled replaces the change; you're asked to confirm first.
 
 **Choose Next Map** accepts the normal browser selections, maps already in the custom rotation, or a Workshop link or ID pasted into **Choose a specific map**. `org.map` names and sbox.game links aren't accepted there. Scheduling, replacing, cancelling, and completing a direct change are announced in chat.
 
@@ -163,7 +167,7 @@ Admins and hosts can find these under **Mod Menu → Tools → Map Tools**.
 
     **End of Map** keeps the normal round limit and replaces the map vote that would usually happen when the map ends.
 
-There is no console-command equivalent for scheduling these two direct-change timings. The host-console `changelevel` command remains an immediate map change.
+From chat or a console, `map.change` does the same thing as **Choose Next Map** (use `round` for End of Round, `map` for End of Map), and `map.cancel` cancels it. The host-console `changelevel` command remains an immediate map change. See [Map and Vote Commands](#map-and-vote-commands).
 
 ## Map Load Failures
 

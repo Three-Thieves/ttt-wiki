@@ -5,20 +5,20 @@ icon: material/tune
 
 # :material-tune: Rules
 
-Every rule a host can change, with its ConVar, default and range. Lobby hosts set these in **Create Lobby → Lobby Rules**; dedicated server owners use the server console or the in-game Rules tab. They're the same ConVars either way.
+Every rule a host can change, with its ConVar, default and range. Lobby hosts set these in **Create Lobby → Lobby Rules**; dedicated server owners use the in-game Rules tab or the server console. They're the same ConVars either way.
 
 ## Changing Rules
 
 | Where | Who | Notes |
 | --- | --- | --- |
 | **Create Lobby → Lobby Rules** | Lobby hosts | Set before starting a lobby. Remembered for your next lobby, and can be saved as presets. |
-| **Pause Menu → Mod Menu → Rules** | Owners (and lobby hosts) | Change rules while the game is running. See [Rules Tab](#rules-tab). |
+| **Pause Menu → Mod Menu → Rules** | Owners and lobby hosts | Change rules while the game is running. See [Rules Tab](#rules-tab). |
 | **Server console** | Dedicated server operators | Type the rule and its value, e.g. `ttt_mapvote_option_count 12`. Saved automatically; see [Where Rules Are Saved](server-setup.md#where-rules-are-saved). |
 
 ???+ tip "Changing current settings"
-    Server Owners can edit their rules from the **Mod Menu** via the **Rules** section. See [Rules Tab](#rules-tab) for details.
+    Server Owners can edit their rules from **Mod Menu → Rules**. See [Rules Tab](#rules-tab) for details.
 
-    On a dedicated server, assign yourself Owner once from the server console with `ttt_addowner <your SteamID64>`. Lobby hosts are Owner automatically.
+    On a dedicated server, [make yourself Owner](moderation.md#making-yourself-owner) once from the server console with `rank.set <your SteamID64> owner`. Lobby hosts can always use it.
     <div class="media-row">
         <img alt="rules" class="img-frame" loading="lazy" src="../img/rules.png" />
     </div>
@@ -33,9 +33,10 @@ Every rule a host can change, with its ConVar, default and range. Lobby hosts se
 
 **Pause Menu → Mod Menu → Rules** lets you change rules while the game is running.
 
-- Only the `Owner` role (and the lobby host) can see it by default. On a dedicated server, make yourself Owner once from the server console with `ttt_addowner <your SteamID64>`. See [Moderation](moderation.md#role-commands).
+- Only Owners and the lobby host can see it. On a dedicated server, [make yourself Owner](moderation.md#making-yourself-owner) once from the server console.
+- The Rules tab holds the gameplay rules. The [Map Vote](#map-vote) rules are under **Mod Menu → Maps**, and the [Moderation](#moderation) settings are under **Mod Menu → Settings**. Both work the same way as the Rules tab.
 - It opens on **Changed**, which lists every rule that differs from its default. Use the category chips or search by name or ConVar to find others.
-- Change the controls, then click **Apply**. Rules marked **Next round** wait until the next round starts; rules marked **Applies now** take effect right away.
+- Change the controls, then click **Apply**. Rules marked **Next round** wait until the next round starts; rules marked **Applies now** take effect right away. Changes are announced in chat, as set by [Public Echo](#moderation).
 - Each row shows its console command. Click it to copy.
 - In a lobby, changes carry into your next Create Lobby. On a dedicated server, changes are saved to `game.json` the same way console changes are.
 
@@ -159,17 +160,23 @@ The last three settings only matter when **Scaled Weapon Spawns** is on.
 
 | Setting | Default | Range | Applies | Description |
 | --- | --- | --- | --- | --- |
-| <span class="host-setting-title">Karma</span><code>ttt_karma</code> | `True` | `True` / `False` | Next round | Enables karma penalties, rewards, and low-karma damage scaling. |
-| <span class="host-setting-title">Auto-kick</span><code>ttt_karma_low_autokick</code> | `False` | `True` / `False` | Next round | Bans non-staff players below the low-karma threshold for 30 minutes at round end. |
-| <span class="host-setting-title">Auto-Kick Threshold</span><code>ttt_karma_kick_threshold</code> | `300` | `0` to `1100` | Next round | Karma value below which low-karma auto-kick applies. |
+| <span class="host-setting-title">Karma</span><code>ttt_karma</code> | `False` | `True` / `False` | Next round | Enables karma penalties, rewards, and low-karma damage scaling. |
+| <span class="host-setting-title">Auto-kick</span><code>ttt_karma_low_autokick</code> | `True` | `True` / `False` | Next round | Kicks players below the Auto-Kick Threshold at round end. A second karma kick on the same server is a 30-minute ban. Staff and the host are never kicked. |
+| <span class="host-setting-title">Auto-Kick Threshold</span><code>ttt_karma_kick_threshold</code> | `450` | `0` to `1100` | Next round | Karma value below which low-karma auto-kick applies. |
 | <span class="host-setting-title">Starting Karma</span><code>ttt_karma_starting</code> | `1000` | `0` to `1100` | Next round | Karma assigned to newly joined players. |
 | <span class="host-setting-title">Damage Threshold</span><code>ttt_karma_damage_threshold</code> | `800` | `0` to `1100` | Next round | Karma value below which outgoing damage is reduced. |
-| <span class="host-setting-title">Friendly Damage Penalty</span><code>ttt_karma_kill_penalty</code> | `30` | `0` to `100` | Next round | Friendly damage penalty scale before internal karma math. |
+| <span class="host-setting-title">Teamkill Penalty</span><code>ttt_karma_kill_penalty</code> | `60` | `0` to `200` | Next round | Karma lost for killing a teammate, on top of the damage dealt. Scales with the victim's karma: this much for a teammate at 1000. |
 | <span class="host-setting-title">Round Recovery</span><code>ttt_karma_round_increment</code> | `15` | `0` to `100` | Next round | Karma restored at round end when the player teamkilled nobody. |
 | <span class="host-setting-title">Teamkill Recovery</span><code>ttt_karma_round_heal_on_teamkill</code> | `10` | `0` to `100` | Next round | Karma restored at round end when the player killed a teammate. |
 | <span class="host-setting-title">Enemy Kill Bonus</span><code>ttt_karma_enemybonus</code> | `10` | `0` to `100` | Next round | Karma awarded for killing an enemy role. Dedicated console and Rules tab only; not in Lobby Rules. |
 
 </div>
+
+???+ info "How karma carries over"
+    - A player's karma is kept when they leave and rejoin, and through map changes. Karma recovers slowly while they're away, but never above Starting Karma.
+    - A player kicked for low karma rejoins at 800 karma (with the default settings). A second karma kick is a 30-minute ban. Staff can lift it from **Mod Menu → Players** like any other ban.
+    - On a dedicated server, karma resets when the server restarts. In a lobby, it resets with each new lobby.
+    - Karma kicks and bans show in the [Audit Log](moderation.md#audit-log).
 
 ---
 ### :material-eye-minus-outline: Spectator
@@ -199,7 +206,7 @@ The last three settings only matter when **Scaled Weapon Spawns** is on.
 
 </div>
 
-Pools, the AlwaysInclude/NeverShow lists and map commands are covered in [Maps and Voting](maps-and-voting.md).
+In-game, Owners change these from **Mod Menu → Maps**, except **Custom Maps**. Pools, the AlwaysInclude/NeverShow lists and map commands are covered in [Maps and Voting](maps-and-voting.md).
 
 ---
 ### :material-magnify: Forensics
@@ -222,11 +229,22 @@ These are dedicated console and Rules tab only; they are not in Lobby Rules.
 ---
 ### :material-shield-account: Moderation
 
+Owners change these in **Mod Menu → Settings** (or the server console). They aren't in Lobby Rules. See [Moderation](moderation.md) for what each one does in practice.
+
 <div class="host-settings-table" markdown>
 
 | Setting | Default | Range | Applies | Description |
 | --- | --- | --- | --- | --- |
-| <span class="host-setting-title">Auto-AFK</span><code>ttt_auto_afk</code> | `True` | `True` / `False` | Live | Automatically marks idle alive players as AFK after 6 minutes of inactivity. Dedicated console and Rules tab only. |
+| <span class="host-setting-title">Auto-AFK</span><code>ttt_auto_afk</code> | `True` | `True` / `False` | Live | Automatically marks idle alive players as AFK after 6 minutes of inactivity. |
+| <span class="host-setting-title">Public Echo</span><code>moderation.echo</code> | `anonymous` | `off` / `anonymous` / `full` | Live | What everyone sees in chat when Staff act or change the Rules: nothing, an anonymous line, or one naming who did it (**Named** in the menu). Staff who can view the Audit Log always see the full line. See [Echo](moderation.md#echo). |
+| <span class="host-setting-title">Require Reasons</span><code>moderation.reasons.required</code> | `auto` | `auto` / `on` / `off` | Live | Staff must give a Reason to kick, ban or warn. `auto` requires one on dedicated servers and not in lobbies. The host is never asked. |
+| <span class="host-setting-title">Warning Length (days)</span><code>moderation.warn.days</code> | `30` | `0` to `365` | Live | How long a warning lasts when Staff don't choose a duration. `0` keeps warnings forever. |
+| <span class="host-setting-title">Echo Warnings</span><code>moderation.warn.echo</code> | `False` | `True` / `False` | Live | Post warnings in public chat like other Actions. When off, only the warned player and Staff are told. |
+| <span class="host-setting-title">Moderation Tools</span><code>moderation.tools</code> | `False` | `True` / `False` | Live | Lobbies only. Keeps finished rounds so Staff can open [Round Logs](moderation.md#round-logs) and see Report evidence. Dedicated servers always keep them. |
+| <span class="host-setting-title">Reports</span><code>moderation.reports</code> | `auto` | `auto` / `on` / `off` | Live | Lets players report the player who killed them to Staff. `auto` turns Reports on for dedicated servers and off for lobbies. See [Reports](moderation.md#reports). |
+| <span class="host-setting-title">Show Report Count to Living Staff</span><code>moderation.reports.living_count</code> | `False` | `True` / `False` | Live | Staff still alive in the round see how many Reports it has, never the Reports themselves. |
+| <span class="host-setting-title">Round Log Retention</span><code>moderation.logs.retention</code> | `14` | `1` or higher | Live | Dedicated only, server console only. Days to keep the daily [Round Log](moderation.md#round-logs) files. |
+| <span class="host-setting-title">Audit Log Retention</span><code>moderation.audit.retention</code> | `90` | `1` or higher | Live | Dedicated only, server console only. Days to keep the daily [Audit Log](moderation.md#audit-log) files. |
 
 </div>
 
