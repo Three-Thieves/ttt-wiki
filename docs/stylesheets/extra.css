@@ -302,3 +302,14 @@
 [data-md-color-scheme="slate"] .md-typeset .tc-yellow { color: #ffd500; }
 [data-md-color-scheme="slate"] .md-typeset .tc-green  { color: #6fcf73; }
 [data-md-color-scheme="slate"] .md-typeset .tc-blue   { color: #6cb4ff; }
+
+/* API REFERENCE TABLES */
+
+.md-typeset .api-table td code {
+  word-break: normal;
+  overflow-wrap: normal;
+}
+
+.md-typeset .api-table td:first-child code {
+  white-space: nowrap;
+}

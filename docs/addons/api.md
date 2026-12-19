@@ -13,11 +13,15 @@ icon: material/api
 
 ## Types
 
+<div class="api-table" markdown>
+
 | Type | Values |
 |---|---|
 | `BaseRole` | `None`, `Innocent`, `Traitor`, `Detective`, `Spectator` |
 | `Side` | `None`, `Innocent`, `Traitor` (the built-in sides; `None` for any other side, see `SideData`) |
 | `RoundState` | `WaitingForPlayers`, `Preparing`, `Active`, `Ending`, `Ended` |
+
+</div>
 
 Resources come back as the game's own types: `TerrorTown.RoleData` (`.role`), `TerrorTown.SideData` (`.side`),
 `TerrorTown.ItemData` (`.item`) and `WeaponData` (`.wpn`). Their fields are the ones listed on the
@@ -28,6 +32,8 @@ Resources come back as the game's own types: `TerrorTown.RoleData` (`.role`), `T
 The same player is always the same object, so you can keep one in a list or use it as a dictionary key.
 
 ### Read
+
+<div class="api-table" markdown>
 
 | Member | |
 |---|---|
@@ -41,9 +47,13 @@ The same player is always the same object, so you can keep one in a list or use 
 | `Weapons`, `HasWeapon( weapon )` | |
 | `Items`, `HasItem( item or path )` | Passive items. |
 
+</div>
+
 ### Change
 
 Each returns `false` if it couldn't.
+
+<div class="api-table" markdown>
 
 | Member | |
 |---|---|
@@ -64,7 +74,11 @@ Each returns `false` if it couldn't.
 | `Notify( text, title, color )` | A notification in the corner of their screen. |
 | `SendChat( text, sender, color, icon )` | A chat line only they see. `icon` is a Material Icons name. |
 
+</div>
+
 ## Static classes
+
+<div class="api-table" markdown>
 
 | Class | Members |
 |---|---|
@@ -77,10 +91,14 @@ Each returns `false` if it couldn't.
 | `TTT.V1.Messages` | `NotifyAll( text, title, color )`, `ChatAll( text, sender, color, icon )` |
 | `TTT.V1.World` | `Spawn( prefabPath, position, rotation = null, owner = null )`, `OwnerOf( gameObject )`, `PlaySound( soundPath, position )`, `Explode( position, radius, damage, attacker = null, source = null )` |
 
+</div>
+
 `sender` is your addon's name, shown in the chat line's tag (default "Addon"); `color` tints the tag and icon;
 `icon` is a name from Google's [Material Icons](https://fonts.google.com/icons), a puzzle piece by default.
 
 ### `TTT.V1.World`
+
+<div class="api-table" markdown>
 
 | Member | |
 |---|---|
@@ -89,9 +107,13 @@ Each returns `false` if it couldn't.
 | `PlaySound( soundPath, position )` | Plays a `.sound` at a point for everyone. For a sound that loops or follows something, put a Sound Point component in a prefab instead. |
 | `Explode( position, radius, damage, attacker, source )` | Explosion damage and push, like the game's grenades: full at the center, less toward the edge and through walls. No visuals or sound: spawn and play those yourself. Kills are credited to `attacker`, with `source` (e.g. the object that blew up) as what did it. |
 
+</div>
+
 ## Events (`TTT.V1.Events`)
 
 Subscribe with `Events.Name.Add( "key", handler )`; remove with `Events.Name.Remove( "key" )`.
+
+<div class="api-table" markdown>
 
 | Event | Argument | When |
 |---|---|---|
@@ -112,3 +134,5 @@ Subscribe with `Events.Name.Add( "key", handler )`; remove with `Events.Name.Rem
 | `PlayerItemRemoved` | `Player`, `Item` | A passive item was removed with `RemoveItem`. Not raised when a new round clears items. |
 | `BodyIdentified` | `Body`, `BodyName`, `BodyBaseRole`, `Finder`, `FirstTime` | A body was searched. |
 | `ChatMessage` | `Player`, `Text`, `TeamOnly`, `Cancel` | Chat or team chat. `Cancel` stops it being sent. `!commands` the game doesn't know arrive here too; cancel one to mark it handled. |
+
+</div>
