@@ -1,0 +1,12 @@
+{
+  "Name": "New Item",
+  "Description": "",
+  "Icon": null,
+  "PreviewModel": null,
+  "IsPurchasable": false,
+  "Shops": 2,
+  "Price": 1,
+  "ShowOnHud": true,
+  "__references": [],
+  "__version": 0
+}
