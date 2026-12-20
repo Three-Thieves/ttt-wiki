@@ -15,6 +15,7 @@ A passive item is bought once and kept for the round, with nothing to hold (like
 | Preview Model | Optional: a model the shop shows turning, instead of the icon. |
 | **Is Purchasable** | Sold in shops. Off: only scripts can give it (`GiveItem`). |
 | **Shops** | Which shops sell it: Traitor, Detective, Innocent (any mix). A role's own shop counts, so a role with the Detective shop sees Detective items. |
+| Shop Tags | Tags that custom shops sell by, e.g. `jester`: any [`.shop`](shops.md#selling-another-addons-weapons-shop-tags) that accepts one sells it, even another addon's. Built-in shops ignore tags. |
 | Price | In credits. |
 | Show On Hud | Show its icon in the owner's health card. |
 

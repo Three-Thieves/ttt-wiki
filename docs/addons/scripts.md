@@ -78,6 +78,46 @@ TTT.V1.Events.ChatMessage.Add( "helloworld.command", e =>
   too.
 - Check `player.IsValid` before using a player you kept from an earlier event: they may have left.
 
+## Settings server staff can change
+
+`TTT.V1.Settings` gives your addon settings that server staff change in-game, in the **Mod Menu** under **Server >
+Addons** (with the same permission as the Rules). Players see them on the Server Info page. The server saves
+changed values and keeps them across restarts.
+
+Declare each one in the script's top-level code and read `.Value` when you need it (it's cheap):
+
+```csharp
+// scripts/bounty.server.csx
+var bounty = TTT.V1.Settings.Int( "bounty.credits", "Credits per kill", 1, min: 0, max: 5,
+    description: "Credits a traitor gets for each kill." );
+var announce = TTT.V1.Settings.Bool( "bounty.announce", "Tell the killer", true );
+
+TTT.V1.Events.PlayerDied.Add( "bounty.kill", e =>
+{
+    if ( e.Attacker is null || e.IsSuicide || e.Attacker.BaseRole != TTT.V1.BaseRole.Traitor || bounty.Value == 0 )
+        return;
+
+    e.Attacker.GiveCredits( bounty.Value );
+    if ( announce.Value )
+        e.Attacker.SendChat( $"+{bounty.Value} credits", "Bounty", Color.Yellow, "paid" );
+} );
+```
+
+- `Bool( id, label, default )`, `Int( id, label, default, min, max, step: 1 )`,
+  `Float( id, label, default, min, max, step: 0.01 )`, `Text( id, label, default )` (up to 256 characters). Each
+  also takes `description` and `applies`.
+- **Ids** are `youraddon.setting`: lowercase letters, digits, `_` and `.`. The part before the first `.` is the
+  heading the setting is listed under (until the Workshop title is known), so start every id with your addon's
+  name.
+- **`applies`**: `SettingApplies.Now` (default) takes effect at once. `SettingApplies.NextRound` makes a change
+  made during a round wait for the next one; use it for anything that would change the round in progress.
+- **`Changed`**: an event that fires with the new value, on the server and on every player's machine:
+  `bounty.Changed.Add( "bounty.changed", v => … )`.
+- Saving the script declares the setting again; it keeps its value and its `Changed` handlers.
+- Values are always the server's, so a shared script on a player's machine reads what the server runs.
+- A bad declaration (an invalid id, `min` not below `max`, one of the game's own setting names) logs a warning, and
+  the setting stays at its default.
+
 ## Example: a Jester
 
 `sides/jester.side` has Wins By Elimination off. `roles/jester.role` is built on Innocent, with Side `Custom` →

@@ -5,17 +5,21 @@ icon: material/puzzle
 
 # :material-puzzle: Making TTT Addons
 
-An addon adds content to Trouble in Terrorist Town: weapons, passive shop items, roles, sides, and scripts that
-make them do things. Addons are **content and scripts only**. They can't ship `.cs` code; all logic goes in `.csx`
+An addon adds content to Trouble in Terrorist Town: weapons, passive shop items, roles, sides, shops, and scripts
+that make them do things. Addons are **content and scripts only**. They can't ship `.cs` code; all logic goes in `.csx`
 script files, which talk to the game through the TTT script API (`TTT.V1`).
 
-Everything in an addon is discovered automatically. Any `.wpn`, `.item`, `.role` or `.side` your addon loads shows
-up in the game (shops, spawns, role assignment) through its own settings, and any `.csx` script runs. There's
-nothing to register.
+Everything in an addon is discovered automatically. Any `.wpn`, `.item`, `.role`, `.side` or `.shop` your addon
+loads shows up in the game (shops, spawns, role assignment) through its own settings, and any `.csx` script runs.
+There's nothing to register.
+
+Players can see which addons a server runs on its **Server Info** page: each Workshop addon with its title,
+thumbnail and description, and the roles, sides, weapons, grenades, items and scripts it adds. An addon is found
+through that content, so one with only models or sounds isn't listed.
 
 !!! tip "Start from the templates"
     The **[Templates](templates.md)** page has a base file for every type (weapon, grenade, passive item, role,
-    side and a starter script), ready to download and copy into your addon.
+    side, shop and a starter script), ready to download and copy into your addon.
 
 ## Guide
 
@@ -50,6 +54,12 @@ nothing to register.
     ---
 
     Who a role wins with (`.side`)
+
+-   __[:material-storefront:{ .lg .middle } Shops](shops.md)__
+
+    ---
+
+    A custom role's own shop, and shop tags (`.shop`)
 
 -   __[:material-script-text:{ .lg .middle } Scripts](scripts.md)__
 

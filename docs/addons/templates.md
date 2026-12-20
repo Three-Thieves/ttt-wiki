@@ -19,13 +19,15 @@ The zip contains a `templates/` folder. Extract it into your addon's `Assets` fo
 | [`item/template.item`](downloads/templates/item/template.item){ download } | A passive shop item. See [Passive Items](items.md). |
 | [`role/template.role`](downloads/templates/role/template.role){ download } | A custom role. See [Roles](roles.md). |
 | [`side/template.side`](downloads/templates/side/template.side){ download } | A side (who a role wins with). See [Sides](sides.md). |
+| [`shop/template.shop`](downloads/templates/shop/template.shop){ download } | A custom role's own shop. Empty until you fill in its stock. See [Shops](shops.md). |
 | [`scripts/hello_world.server.csx`](downloads/templates/scripts/hello_world.server.csx){ download } | A server script with an event, a chat line and a chat command. See [Scripts](scripts.md#a-first-script). |
 
 Copy the ones you need into your addon's `Assets` folder, rename them, and change them in the editor.
 
 !!! note "The templates start switched off"
     So they don't show up in games while you work, the `.wpn` and `.item` aren't for sale (**Is Purchasable** off)
-    and the `.role` isn't handed out (**Enabled** off). Turn those on when yours is ready.
+    and the `.role` isn't handed out (**Enabled** off). Turn those on when yours is ready. The `.shop` does nothing
+    until a role picks it.
 
 !!! warning "Moving or renaming the weapon templates"
     The templates' weapon paths assume they sit at `templates/weapon/` and `templates/grenade/` in your addon. If you

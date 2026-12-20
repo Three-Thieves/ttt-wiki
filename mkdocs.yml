@@ -43,6 +43,7 @@ nav:
       - Passive Items: addons/items.md
       - Roles: addons/roles.md
       - Sides: addons/sides.md
+      - Shops: addons/shops.md
       - Scripts: addons/scripts.md
       - API Reference: addons/api.md
       - Glossary: addons/glossary.md

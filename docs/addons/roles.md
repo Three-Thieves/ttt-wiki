@@ -20,9 +20,10 @@ base role at round start, and plays like that base role except for what the `.ro
 | Identity | Name, Color, Description | What the player is told at round start (pop-up) and what others see when they can see the role. |
 | Base Role | Base Role | `Innocent`, `Traitor` or `Detective`. |
 | Side | Side | Who they win with: `Same As Base Role`, `Innocents`, `Traitors`, or `Custom` and pick your own `.side` in **Custom Side**. |
-| Shop | Shop | `Same As Base Role` (Traitors and Detectives have one, Innocents don't), `None`, `Traitor`, `Detective` or `Innocent`. |
+| Shop | Shop | `Same As Base Role` (Traitors and Detectives have one, Innocents don't), `None`, `Traitor`, `Detective`, `Innocent`, or `Custom` and pick your own [`.shop`](shops.md) in **Custom Shop**. |
 | Visibility | Public | Whether everyone can see the role while the player's alive, as with a Detective: `Same As Base Role`, `Public` or `Hidden`. |
 | Visibility | Shown To | Other sides that see the role. Each entry: **Side** (`Traitors`, `Innocents`, or `Custom` with your `.side`) and **Appears As** (`Itself`, `Traitor`, `Detective`, `Innocent`, or `Custom` with your `.role`). |
+| Visibility | Show In Round Start Count | On (default): the round start chat line counts the role by name ("6 Innocents, 1 Jester, …"), so everyone knows it's in play. Off: it's counted as its base role, so its being in play stays a surprise. |
 | Outfit | Outfit, Outfit Replaces Look | Clothing everyone with the role wears (see [Outfits](#outfits-and-player-models) below). |
 | Assignment | Enabled | Off: never handed out. |
 | Assignment | Chance | Chance each round that the role is handed out at all (0 to 1). |
@@ -43,7 +44,7 @@ A custom role's colour shows wherever someone can see it (scoreboard, name, outl
 - *Spy*: base Innocent, Shown To: Traitors appearing as `Traitor`. Traitors see a fellow traitor (red, with an
   outline); the Spy isn't told who the traitors are.
 - *Jester*: base Innocent, Side `Custom` with your `jester.side` (Wins By Elimination off), Shown To: Traitors as
-  `Itself`, plus a script (cancel its damage, end the round for its side when it's killed; see
+  `Itself`, Show In Round Start Count off (so innocents don't know to hold fire), plus a script (cancel its damage, end the round for its side when it's killed; see
   [Scripts](scripts.md#example-a-jester)).
 - *Serial Killer*: base Innocent, Side `Custom` with `serialkiller.side` (Wins By Elimination on), Shop `Traitor`,
   Starting Credits 2, Max Health 150.

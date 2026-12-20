@@ -28,6 +28,7 @@ That's the only place a prefab names its `.wpn`.
 | **Is Purchasable** | Sold in shops. |
 | Buy Menu Category | The shop tab: `Weapons` or `Special`. |
 | **Buy Menu Type** | Which shops sell it: Traitor, Detective, Innocent (any mix). |
+| Shop Tags | Tags that custom shops sell by, e.g. `jester`: any [`.shop`](shops.md#selling-another-addons-weapons-shop-tags) that accepts one sells it, even another addon's. Built-in shops ignore tags. |
 | Price | In credits. |
 | Limit One Purchase Per Round | Can't be bought twice in a round. |
 | Shop Icon | A picture for the shop instead of the spinning 3D model. |
@@ -58,7 +59,8 @@ The template is a full rifle with everything but its assets. Fill in:
 
 Your weapon is in the game as soon as the addon loads: in the shops its **Buy Menu Type** names (if **Is
 Purchasable**), and in map spawns (if **Randomly Spawns**). To do something special when it hits, use the
-[`PlayerTakingDamage`](api.md#events-tttv1events) event and check `e.Weapon`.
+[`PlayerTakingDamage`](api.md#events-tttv1events) event and check `e.Weapon`. To react to it being fired (a sound,
+a recoil kick, a cost per shot), use [`WeaponFired`](api.md#events-tttv1events).
 
 ## Grenades
 
